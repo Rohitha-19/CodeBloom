@@ -348,20 +348,20 @@ Create an account and start growing your coding garden!
 ## 📸 Screenshots
 
 | Dashboard |
-|---|---|
-|![CodeBloom Dashboard](project-images/dashboard.png)|
+| :---: |
+| ![CodeBloom Dashboard](Project-Image/Dashboard.png) |
 
 | Overview |
-|---|---|
-|![CodeBloom Overview](project-images/Overview.png)|
+| :---: |
+| ![CodeBloom Overview](Project-Image/Overview.png) |
 
-| Daily Journal | 
-|---|---|
-|![CodeBloom Daily Journal](project-images/DailyJournal.png)|
+| Daily Journal |
+| :---: |
+| ![CodeBloom Daily Journal](Project-Image/Daily-Journal.png) |
 
-| Your Growth | 
-|---|---|
-|![CodeBloom Your Growth](project-images/YourGrowth.png)|
+| Your Growth |
+| :---: |
+| ![CodeBloom Your Growth](Project-Image/Your-Growth.png) |
 
 ---
 
