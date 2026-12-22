@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <title>CodeBloom — grow a little every day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <main id="auth-view" class="auth-shell" hidden>
+    <section class="auth-card">
+      <a class="brand" href="#" aria-label="CodeBloom home"><span class="brand-mark">✿</span><span>codebloom</span></a>
+      <p class="eyebrow">YOUR GROWTH, YOUR PACE</p>
+      <h1 id="auth-title">Small steps.<br><em>Big blooms.</em></h1>
+      <p class="muted">A kinder way to keep showing up for your coding journey.</p>
+      <form id="auth-form">
+        <label id="name-wrap" hidden>Your name<input name="name" autocomplete="name" maxlength="60"></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <button class="button primary wide" id="auth-submit" type="submit">Come on in <span>→</span></button>
+      </form>
+      <p class="auth-switch"><span id="auth-switch-text">New to CodeBloom?</span> <button id="auth-switch" class="text-button">Create an account</button></p>
+      <p class="demo-hint">Just exploring? <button id="demo-login" class="text-button">Try the demo</button></p>
+    </section>
+    <aside class="auth-art"><div class="auth-sun"></div><div class="auth-plant">🌳</div><div class="auth-note">A little progress, every day.</div><span class="auth-spark spark-one">✦</span><span class="auth-spark spark-two">✿</span></aside>
+  </main>
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#" data-nav="home"><span class="brand-mark">✿</span><span>codebloom</span></a>
+      <p class="nav-label">YOUR SPACE</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button data-nav="home" class="nav-item active"><span>⌂</span> Overview</button>
+        <button data-nav="problems" class="nav-item"><span>◷</span> Problem garden</button>
+        <button data-nav="journal" class="nav-item"><span>✎</span> Daily journal</button>
+        <button data-nav="insights" class="nav-item"><span>▥</span> Your growth</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="mini-quote">“You don't have to bloom every day. Just keep your roots in.”</div><button id="logout" class="nav-item logout"><span>↪</span> Sign out</button></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow" id="date-label">YOUR CODING GARDEN</p><h1 id="greeting">Good morning, friend <span>☀️</span></h1></div><div class="profile"><div class="avatar" id="avatar">A</div><div><strong id="profile-name">Coder</strong><small id="level-label">Level 1 · Seedling</small><small id="xp-total" class="xp-total">0 XP total</small></div></div></header>
+      <div id="page-content" aria-live="polite"></div>
+    </main>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button data-nav="home" class="active"><span>⌂</span><small>Home</small></button><button data-nav="problems"><span>◷</span><small>Problems</small></button><button data-nav="journal"><span>✎</span><small>Journal</small></button><button data-nav="insights"><span>▥</span><small>Growth</small></button>
+    </nav>
+  </div>
+  <dialog id="problem-dialog" class="modal">
+    <form id="problem-form" method="dialog" novalidate>
+      <div class="modal-head"><div><p class="eyebrow">A NEW LEAF</p><h2>Log a problem</h2></div><button class="icon-button" type="button" data-close="problem-dialog" aria-label="Close dialog">×</button></div>
+      <div class="form-grid">
+        <label class="span-two">Problem title<input name="title" maxlength="160" placeholder="e.g. Two Sum" required></label>
+        <label>Platform<select name="platform"><option>LeetCode</option><option>GeeksforGeeks</option><option>CodeChef</option><option>HackerRank</option><option>Other</option></select></label>
+        <label>Difficulty<select name="difficulty" required><option value="">Choose one</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+        <label>Topic<input name="topic" maxlength="80" placeholder="Arrays, DP…" required></label>
+        <label>Time taken (minutes)<input name="time_minutes" type="number" min="0" max="1440" value="0"></label>
+        <label class="span-two">Problem link <span class="optional">(optional · duplicate links are caught)</span><input name="url" type="url" placeholder="https://…"></label>
+        <label class="span-two">Your approach <span class="optional">(optional)</span><textarea name="approach" rows="2" maxlength="2000" placeholder="How did you work through it?"></textarea></label>
+        <label class="span-two">What did you learn? <span class="optional">(20+ characters earns a quest bonus)</span><textarea name="summary" rows="2" maxlength="2000" placeholder="Capture the insight you'll want to remember…"></textarea></label>
+      </div>
+      <div class="modal-foot"><span class="xp-preview">✨ Earn <b id="xp-preview">10 XP</b></span><button class="button primary" type="submit">Plant this win <span>→</span></button></div>
+    </form>
+  </dialog>
+  <dialog id="edit-problem-dialog" class="modal" aria-labelledby="edit-problem-heading">
+    <form id="edit-problem-form" novalidate>
+      <div class="modal-head"><div><p class="eyebrow">TEND YOUR GARDEN</p><h2 id="edit-problem-heading">Edit problem</h2></div><button class="icon-button" type="button" data-close="edit-problem-dialog" aria-label="Close edit problem dialog">×</button></div>
+      <div class="form-grid">
+        <label class="span-two">Problem title<input name="title" maxlength="160" required></label>
+        <label>Platform<select name="platform"><option>LeetCode</option><option>GeeksforGeeks</option><option>CodeChef</option><option>HackerRank</option><option>Other</option></select></label>
+        <label>Difficulty<select name="difficulty" required><option value="">Choose one</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+        <label>Topic<input name="topic" maxlength="80" required></label>
+        <label>Time taken (minutes)<input name="time_minutes" type="number" min="0" max="1440" step="1" required></label>
+        <label class="span-two">Problem link <span class="optional">(optional)</span><input name="url" type="url" maxlength="2048"></label>
+        <label class="span-two">Your approach <span class="optional">(optional)</span><textarea name="approach" rows="2" maxlength="2000"></textarea></label>
+        <label class="span-two">What did you learn? <span class="optional">(optional)</span><textarea name="summary" rows="2" maxlength="2000"></textarea></label>
+      </div>
+      <div class="modal-foot edit-modal-foot"><button class="button secondary" type="button" data-close="edit-problem-dialog">Cancel</button><button class="button primary" type="submit">Save Changes</button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-problem-dialog" class="modal confirm-modal" aria-labelledby="delete-problem-heading" aria-describedby="delete-problem-description">
+    <div class="confirm-content">
+      <button class="icon-button confirm-close" type="button" data-close="delete-problem-dialog" aria-label="Close delete confirmation">×</button>
+      <div class="confirm-icon" aria-hidden="true">🪴</div>
+      <p class="eyebrow">A CHANGE OF PLANS</p>
+      <h2 id="delete-problem-heading">Remove this problem?</h2>
+      <p id="delete-problem-description">Are you sure you want to remove <strong id="delete-problem-name"></strong> from your garden? This action cannot be undone.</p>
+      <div class="confirm-actions"><button class="button secondary" type="button" data-close="delete-problem-dialog">Keep Problem</button><button class="button danger" id="confirm-delete-problem" type="button">Yes, Delete</button></div>
+    </div>
+  </dialog>
+  <dialog id="celebration-dialog" class="modal celebration-modal" aria-labelledby="celebration-title">
+    <button id="celebration-close" class="icon-button celebration-close" type="button" aria-label="Close celebration">×</button>
+    <div id="celebration-body"></div>
+  </dialog>
+</body>
+</html>
