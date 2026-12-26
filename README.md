@@ -345,23 +345,11 @@ Create an account and start growing your coding garden!
 
 ---
 
-## 📸 Screenshots
+## 📸 Screenshot
 
 | Dashboard |
 | :---: |
 | ![CodeBloom Dashboard](Project-Image/Dashboard.png) |
-
-| Overview |
-| :---: |
-| ![CodeBloom Overview](Project-Image/Overview.png) |
-
-| Daily Journal |
-| :---: |
-| ![CodeBloom Daily Journal](Project-Image/Daily-Journal.png) |
-
-| Your Growth |
-| :---: |
-| ![CodeBloom Your Growth](Project-Image/Your-Growth.png) |
 
 ---
 
